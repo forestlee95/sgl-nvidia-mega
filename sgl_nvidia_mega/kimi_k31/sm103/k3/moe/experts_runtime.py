@@ -216,8 +216,12 @@ def device_grids(tp, sms):
     60 CTAs to every grid)."""
     default, spec = GB300_GRIDS[tp]
     extra = sms - GB300_SMS
-    table = {b: min(g + extra, MAX_CTAS) for b, g in batch_table(spec).items()}
-    return min(default + extra, MAX_CTAS), table
+    # Dallas B300 patch (2026-12-13): a 148-SM B300 takes 4 CTAs off every GB300 grid,
+    # which puts TP8 B5-6 at 124, below the experts kernel's MAX_CTAS // 2 floor;
+    # keep every grid at that floor or above.
+    floor = MAX_CTAS // 2
+    table = {b: max(min(g + extra, MAX_CTAS), floor) for b, g in batch_table(spec).items()}
+    return max(min(default + extra, MAX_CTAS), floor), table
 
 
 class PersistentExperts:
