@@ -1893,7 +1893,9 @@ class K31VerifyQ5(unittest.TestCase):
                 ("TP16/DCP16", {"tp_size": 16, "dcp_size": 16}, False),
                 ("DCP below TP", {"dcp_size": 4}, True),
                 ("prefill CP", {"enable_prefill_cp": True}, True),
-                ("Q4", {"speculative_num_draft_tokens": 4}, True),
+                ("Q2", {"speculative_num_draft_tokens": 2}, True),
+                ("Q3", {"speculative_num_draft_tokens": 3}, False),
+                ("Q4", {"speculative_num_draft_tokens": 4}, False),
                 ("Q6 TP8/DCP8", {"speculative_num_draft_tokens": 6}, False),
                 ("Q7", {"speculative_num_draft_tokens": 7}, True),
             ):

@@ -120,7 +120,7 @@ SGLANG_READS = {
 
 logger = logging.getLogger(__name__)
 
-MAX_REQUESTS = 8  # B1..8 (the target's verify coverage)
+MAX_REQUESTS = 13  # Dallas test 2026-12-18 (C2a): B1..13, so Q3 reaches 39 rows; MAX_CHAIN_ROWS still caps the rows
 # The widest draft batch (rows) the chain serves, per TP; wider draft graphs keep SGLang's
 # layers. The chain's hops run one producer pass per 8-token tile and a 7-CTA consumer
 # cluster per row, so they grow with rows faster than SGLang's GEMM + two-shot all-reduce.

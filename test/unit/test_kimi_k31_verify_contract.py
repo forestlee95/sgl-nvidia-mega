@@ -24,8 +24,8 @@ class ServedRequestBatches(unittest.TestCase):
         )
 
     def test_only_the_served_blocks_and_legacy_q16_are_admitted(self):
-        self.assertEqual(vc.SERVED_BLOCKS, (5, 6, 8))
-        for q in (2, 3, 4, 7, 9, 12):
+        self.assertEqual(vc.SERVED_BLOCKS, (3, 4, 5, 6, 8))
+        for q in (2, 7, 9, 12):
             with self.subTest(q=q):
                 self.assertFalse(vc.supported_query_width(q))
                 with self.assertRaises(ValueError):
