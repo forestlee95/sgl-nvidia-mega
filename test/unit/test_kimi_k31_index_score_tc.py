@@ -106,7 +106,7 @@ class Serves(unittest.TestCase):
         self.assertFalse(sel.score_serves(SimpleNamespace(batch_requests=2, query_width=8)))
         from sgl_nvidia_mega.kimi_k31 import verify_contract
 
-        self.assertEqual(dsa_verify.VERIFY_SCORE_WIDTHS, (5, 6, 8))
+        self.assertEqual(dsa_verify.VERIFY_SCORE_WIDTHS, (3, 4, 5, 6, 8))
         self.assertEqual(tuple(dsa_verify.VERIFY_SCORE_WIDTHS), tuple(verify_contract.SERVED_BLOCKS))
 
 

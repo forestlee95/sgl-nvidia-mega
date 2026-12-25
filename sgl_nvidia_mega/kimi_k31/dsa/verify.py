@@ -277,7 +277,7 @@ def dcp_store_args():
 
 
 # Query widths the tcgen05 IndexerScore is compiled for: every served block (verify_contract.SERVED_BLOCKS: Q5, Q6, Q8).
-VERIFY_SCORE_WIDTHS = (5, 6, 8)
+VERIFY_SCORE_WIDTHS = (3, 4, 5, 6, 8)  # Dallas test 2026-12-18: Q3, Q4
 
 
 def store_index_k(key, cache, slots, norm):
@@ -1510,8 +1510,16 @@ class BuiltSparseVerify(BuiltK31Verify):
         folded = folded_projection(self.resources.attention[records[0].layer_id].projection)
         pitch = int(folded.weight.shape[0])
         tactics = dict(folded.policies)
+        # Dallas test 2026-12-18 (Q3): the polled latent needs the tiled MLA query (sm103/k3/mla/query.py
+        # TILED_FROM: 4 rows at 12 heads, 6 at 6), so narrower widths (3 rows = Q3, one request) keep the
+        # replicated projection.
+        from sgl_nvidia_mega.kimi_k31.k3.projection_storage import rank_heads
+
+        from ..sm103.k3.mla.query import TILED_FROM
+
+        tiled = TILED_FROM[rank_heads(int(parallel.tp_size))]
         widths = frozenset(
-            w for w in self.front_widths if w <= LATENT_MAX_ROWS and tactics.get(w, (0,))[0] == 64
+            w for w in self.front_widths if tiled <= w <= LATENT_MAX_ROWS and tactics.get(w, (0,))[0] == 64
         )
         reasons = latent_reasons(
             group.world_size,

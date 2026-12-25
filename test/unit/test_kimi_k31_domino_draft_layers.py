@@ -34,17 +34,18 @@ def test_spec_requirements():
 @pytest.mark.parametrize(
     "block, expect",
     [
-        (5, (5, 10, 15, 20, 25, 30, 35, 40)),
+        (3, tuple(range(3, 39 + 1, 3))),
+        (5, tuple(range(5, 60 + 1, 5))),
         (8, (8, 16, 24, 32, 40, 48, 56, 64)),
     ],
 )
-def test_chain_widths_are_whole_blocks_of_up_to_eight_requests(block, expect):
+def test_chain_widths_are_whole_blocks_of_up_to_thirteen_requests(block, expect):
     widths = tuple(
         range(block, 64 + 1, block)
     )  # binding._kimi_build_widths for a draft
     assert domino.chain_widths(widths, block) == expect
-    # a width that is not whole blocks, or past B8, is not built
-    assert domino.chain_widths((block + 1, 9 * block), block) == ()
+    # a width that is not whole blocks, or past B13, is not built
+    assert domino.chain_widths((block + 1, 14 * block), block) == ()
 
 
 @pytest.mark.parametrize("rows", [5, 8, 10, 16, 20, 24, 32, 40, 48, 56, 64])

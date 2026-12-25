@@ -4,7 +4,7 @@
 
 # The DFlash blocks (draft tokens per request, the verify's query width) served at every Breq up to
 # the 64-row envelope: Q5 (K4), Q6 (K5) and Q8 (K7).
-SERVED_BLOCKS = (5, 6, 8)
+SERVED_BLOCKS = (3, 4, 5, 6, 8)  # Dallas test 2026-12-18: Q3 and Q4, contract only
 
 
 def supported_query_width(query_width):
